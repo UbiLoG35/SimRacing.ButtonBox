@@ -9,7 +9,7 @@ Bu doküman Altium'da çizilecek şemanın bağlantı tarifidir. Çizim dosyalar
 | MCU | ATmega32U4-AU (TQFP-44), 5 V / 16 MHz, Caterina (Pro Micro) bootloader | 1 |
 | Buton | Würth WS-TATV 430466073726 (12x12 THT, 7.3 mm) – B3F-4055 muadili | 20 |
 | Encoder | Bourns PEC11H veya EC11 (basmalı, 5 pinli) – **karar bekleniyor** | 2 |
-| Funky switch | Alps RKJXT1F42001 (4 yön + basma + encoder) | 1 |
+| Yön tuşu (D-pad) | Knitter-Switch TSSJ-5 (4 yön + orta basma, SMD, döndürme yok) | 1 |
 | RGB LED | Würth WL-ICLED 1312020030000 (2020, tek data hattı, 5 V) | 84 |
 | USB | USB-C 16 pin (yalnız USB 2.0) | 1 |
 
@@ -80,9 +80,8 @@ USB-C GND  ── GND
 | COL4 | PC6 | D5 | 31 |
 | ENC1_A / ENC1_B | PD1 / PD0 | D2 / D3 | 19 / 18 |
 | ENC2_A / ENC2_B | PD3 / PD2 | D1 / D0 | 21 / 20 |
-| FUNKY_ENC_A / _B | PE6 / PD4 | D7 / D4 | 1 / 25 |
 | LED_DIN | PC7 | D13 | 32 |
-| Boş (yedek) | PB7, PD6, PB1-PB3 (ISP ile ortak) | D11, D12, D15/D16/D14 | 12, 26, 9-11 |
+| Boş (yedek) | PE6, PD4, PB7, PD6, PB1-PB3 (ISP ile ortak) | D7, D4, D11, D12, D15/D16/D14 | 1, 25, 12, 26, 9-11 |
 
 Notlar:
 - Encoder pinleri harici kesme (INT0-3, INT6) destekleyen pinlere verildi, hızlı çevirmede adım kaçırmaz.
@@ -99,17 +98,21 @@ Bağlantı yönü (COL2ROW): **COLx ── switch ── diyot anot → katot �
 | ROW1 | SW6 | SW7 | SW8 | SW9 | SW10 |
 | ROW2 | SW11 | SW12 | SW13 | SW14 | SW15 |
 | ROW3 | SW16 | SW17 | SW18 | SW19 | SW20 |
-| ROW4 | ENC1_SW | ENC2_SW | FUNKY_PUSH | FUNKY_UP | FUNKY_DOWN |
-| ROW5 | FUNKY_LEFT | FUNKY_RIGHT | yedek | yedek | yedek |
+| ROW4 | ENC1_SW | ENC2_SW | yedek | yedek | yedek |
+| ROW5 | DPAD_UP | DPAD_DOWN | DPAD_LEFT | DPAD_RIGHT | DPAD_CENTER |
 
-SW1–SW20 kasadaki fiziksel dizilimle aynı (üst sol SW1, sağa doğru). Funky switch'in yön pinleri ortak uca bağlı ise (RKJXT1F42001'de ortak COM pini var) bu durumda yönler matrise girmez; datasheet pin şemasına göre **5 doğrudan giriş** gerekebilir. Bu, çizime başlamadan önce datasheet'ten kontrol edilecek (bkz. açık konular).
+SW1–SW20 kasadaki fiziksel dizilimle aynı (üst sol SW1, sağa doğru). **TSSJ-5 bağlantısı:** 5 kontağın ortak ucu (COM) doğrudan ROW5'e gider. Her yön kontağı kendi diyotu üzerinden sütuna bağlanır: **COLx → diyot anot → katot → TSSJ-5 yön pini**, COM → ROW5. Akım yönü diğer butonlarla aynı kalır, sadece diyot switch'in sütun tarafına geçer. TSSJ-5'in ortak ucu yoksa (5 ayrı switch ise) her switch'in bir ucunu birleştirip COM olarak kullan. Pin numaraları datasheet'ten doğrulanacak.
+
+Firmware'de ROW5 USB gamepad'in **D-pad'i (hat switch)** olarak gönderilir, DPAD_CENTER ayrı bir buton olur.
+
+Toplam diyot: 20 + 2 + 5 = 27.
 
 ## 7. LED zinciri
 
 - 84 LED tek hatta seri: LEDn DOUT → LEDn+1 DIN.
 - Buton başına 4 LED, butonun köşelerinde. Sıra: sol üst → sağ üst → sağ alt → sol alt (saat yönü).
 - Butonlar arası sıra satır satır, yılan (serpentine) değil düz: satır 0 soldan sağa, sonra satır 1 soldan sağa... Firmware'de eşleme tablosu olduğu için sıra serbest, yerleşimde en kısa yol hangisiyse o seçilebilir. Seçilen sıra bu dokümana yazılmalı.
-- LED81–84: 4 ekstra LED. Konumu (encoder'lar/funky çevresi?) **karar bekleniyor**.
+- LED81–84: 4 ekstra LED. Konumu (encoder'lar/D-pad çevresi?) **karar bekleniyor**.
 - Son LED'in DOUT ucu bir test pad'ine çıkarılabilir.
 - 1312020030000 pinleri (datasheet uygulama devresine göre, çizimde tekrar kontrol et): 1 VSS, 2 DOUT, 3 VDD, 4 DIN.
 - Zamanlama: bit süresi 1.2 µs, T0H 0.3 µs, T1H 0.9 µs → WS2812 (800 kHz) kütüphaneleriyle çalışması beklenir; prototipte doğrulanacak.
@@ -117,7 +120,7 @@ SW1–SW20 kasadaki fiziksel dizilimle aynı (üst sol SW1, sağa doğru). Funky
 ## 8. Açık konular
 
 1. Encoder seçimi: PEC11H mi EC11 mi? (Şema ikisinde de aynı: A, B, C + 2 switch pini.)
-2. Funky switch (RKJXT1F42001) pin yapısı: yönler matrise uygun mu, ortak COM mu? Datasheet'ten doğrulanacak.
+2. TSSJ-5 pin numaraları ve ortak uç yapısı datasheet'ten doğrulanacak. Kasadaki funky deliği için yeni bir 3D baskı kapak gerekiyor (switch daha alçak ve döndürme yok).
 3. Ekstra 4 LED'in konumu.
 4. Kasanın PCB ölçüleri ve montaj delikleri (MakerWorld STEP/3MF dosyasından alınacak).
 5. USB-C mi, kasanın arka konnektörüne kablo ile mi bağlanacak? (Orijinal tasarımda "rear connector" var.)
