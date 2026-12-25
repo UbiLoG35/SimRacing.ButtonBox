@@ -1,13 +1,13 @@
-# SimRacing Button Box – Maliyet tahmini (v0.1, 2026-12-18)
+# SimRacing Button Box – Maliyet tahmini (v0.2, 2026-12-25)
 
-Fiyatlar DigiKey liste fiyatıdır (USD, KDV/gümrük/kargo hariç), 1 adet kart için. "Tahmini" yazanlar tipik DigiKey fiyatıdır, tek tek doğrulanmadı. Würth parçalarında Serhat'ın ~%40 indirimi ayrı sütunda.
+Fiyatlar DigiKey liste fiyatıdır (USD, KDV/gümrük/kargo hariç), 1 adet kart için. "Tahmini" yazanlar tipik DigiKey fiyatıdır, tek tek doğrulanmadı. Son sütun Serhat'ın gerçek alış fiyatlarıdır: buton 0.20 $, LED 0.0925 $ (2026-12-25), diğer Würth parçalarında ~%40 indirim varsayıldı.
 
-| # | Parça | Adet | Birim $ | Toplam $ | Würth −%40 ile $ | Kaynak |
+| # | Parça | Adet | Birim $ | Toplam $ | Serhat'ın fiyatıyla $ | Kaynak |
 |---|---|---|---|---|---|---|
 | 1 | PCB (JLCPCB vb.) | 1 | – | 4.00 | 4.00 | Serhat: 3–5 $ |
 | 2 | ATmega32U4-AU (TQFP-44) | 1 | 5.29 | 5.29 | 5.29 | DigiKey 1914602 |
-| 3 | Würth WS-TATV 430466073726 tact switch | 20 | 0.438 (25 adet fiyatı) | 8.76 | 5.26 | DigiKey (stok 19 adet!) |
-| 4 | Würth WL-ICLED 1312020030000 | 100 | ≈0.49 (€0.4227) | 49.50 | 29.70 | DigiKey, 100'lük fiyat |
+| 3 | Würth WS-TATV 430466073726 tact switch | 20 | 0.438 (25 adet fiyatı) | 8.76 | 4.00 (20 × 0.20) | DigiKey (stok 19 adet!) / Serhat |
+| 4 | Würth WL-ICLED 1312020030000 | 100 | ≈0.49 (€0.4227) | 49.50 | 9.25 (100 × 0.0925) | DigiKey 100'lük / Serhat |
 | 5 | Encoder Bourns PEC11R-4220F-S0024 | 2 | 2.69 | 5.38 | 5.38 | DigiKey 4499660 (PEC11H biraz daha pahalı) |
 | 6 | Knitter-Switch TSSJ-5 (5 yönlü D-pad) | 1 | ≈2.40 (€2.08) | 2.40 | 2.40 | DigiKey 15296435 |
 | 7 | 1N4148W diyot (SOD-123) | 30 | ≈0.08 | 2.40 | 2.40 | Tahmini |
@@ -19,13 +19,14 @@ Fiyatlar DigiKey liste fiyatıdır (USD, KDV/gümrük/kargo hariç), 1 adet kart
 | 13 | 16 MHz kristal 3225 | 1 | ≈0.60 | 0.60 | 0.60 | Tahmini |
 | 14 | PTC sigorta 750 mA | 1 | ≈0.35 | 0.35 | 0.35 | Tahmini |
 | 15 | Reset butonu (SMD) + ferrit | 1+1 | – | 0.40 | 0.25* | Tahmini |
-| | **Toplam** | | | **≈ 84.4 $** | **≈ 59.1 $** | |
+| | **Toplam** | | | **≈ 84.4 $** | **≈ 37.3 $** | |
 
 \* Würth muadili seçilirse indirimli fiyat.
 
 ## Notlar
 
-- **En büyük kalem LED'ler** (toplamın yarısı). 84 adet yerine 100 adet almak birim fiyatı düşürdüğü için daha ucuz, ayrıca 16 yedek LED kalıyor.
+- Serhat'ın fiyatlarıyla LED'ler artık küçük bir kalem. 100 adet hesaplandı (16 yedek); tam 84 adet alınırsa toplam ≈ 35.8 $.
+- **En büyük kalemler** şimdi 32U4 (5.29 $), encoder'lar (5.38 $) ve PCB (4 $).
 - **Buton stoğu:** DigiKey'de 430466073726 şu an 19 adet görünüyor, 20 gerekiyor. Würth'ten doğrudan alıyorsan sorun yok, değilse B3F-4055 yedek seçenek.
 - **D-pad:** RKJXT1F42001 (Mouser 8.05 $) yerine Knitter-Switch TSSJ-5 seçildi. Döndürme yok; kasadaki funky deliği için yeni 3D baskı kapak gerekiyor.
 - **Dahil olmayanlar:** kargo/gümrük, PCB montajı (84 adet 2020 LED'i elle lehimlemek zor; JLCPCB montajı + parça gönderimi ayrıca hesaplanmalı), kasa filamenti, encoder/funky düğmeleri, USB kablosu.
